@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111017">
+  <title>HYPE2DANCE · Dance Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+  <link rel="icon" type="image/jpeg" href="lmeow.jpeg">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">ϟ</span> HYPE<span>2</span>DANCE</a>
+      <div class="top-actions">
+        <button id="camera-toggle" class="quiet" type="button" aria-pressed="false"><i class="camera-icon" aria-hidden="true"></i><span>Camera off</span></button>
+        <button id="music" class="quiet" type="button" aria-pressed="true"><i class="equalizer" aria-hidden="true"></i><span>Sound on</span></button>
+        <button id="help-open" aria-label="How to play" class="quiet" type="button"><span class="question" aria-hidden="true">?</span><span>How to play</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-label="Dance floor and Hype meter">
+      <div class="welcome">
+        <h1>Dance floor<span>.</span></h1>
+        <p>Mirror the moves. Finish with <strong>80 Hype</strong> to win.</p>
+      </div>
+      <div id="live-bar" hidden>
+        <div class="stats">
+          <div><strong id="matched">0</strong> Hits</div>
+          <div><strong id="missed">0</strong> Misses</div>
+          <div><strong id="combo">0</strong> Streak</div>
+        </div>
+        <div id="controls">
+          <button id="pause" type="button" title="Pause or resume (Space)">Pause</button>
+          <button id="restart" type="button" title="Restart both tracks">Restart</button>
+        </div>
+      </div>
+      <div class="hype">
+        <div class="hype-label"><strong><span aria-hidden="true">ϟ</span> Hype meter</strong><div><output id="hype-value">0</output><span class="out-of"> / 100</span></div></div>
+        <div id="hype-meter" class="meter" role="meter" aria-label="Hype" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="hype-fill"></div><span aria-hidden="true"></span></div>
+        <div class="meter-caption"><span>+10 hit</span><span>−2 miss</span><span>−1 / sec</span><span class="target">80 to win</span></div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="performance" aria-label="Dance stage">
+        <div id="stage" class="stage">
+          <div class="stage-lights" aria-hidden="true"></div>
+          <video class="reference is-visible" src="blue%20eyes.mp4" preload="auto" playsinline disablepictureinpicture></video>
+          <video class="reference" src="gajkadaman.mp4" preload="auto" playsinline disablepictureinpicture></video>
+          <div class="cue" hidden><span></span><canvas width="360" height="360" aria-label="Target pose"></canvas><small></small></div>
+          <div class="cue" hidden><span></span><canvas width="360" height="360" aria-label="Next pose"></canvas><small></small></div>
+          <div class="stage-top"><span id="phase" class="phase" role="status">READY</span><span id="song-meter">01 <small>/</small> 02</span></div>
+          <div class="stage-bottom"><span id="stage-song">Blue Eyes</span><span id="stage-clock">0:00 <small>/</small> 0:26</span></div>
+          <div id="set-progress" class="set-progress"></div>
+          <div id="overlay" class="overlay" hidden>
+            <div class="overlay-card">
+              <div id="overlay-title" role="status"></div>
+              <p id="overlay-copy"></p>
+              <progress id="scan-progress" aria-label="Pose extraction progress" max="1" value="0" hidden></progress>
+              <button type="button" id="resume" class="primary" hidden>Resume</button>
+              <button type="button" id="exit" class="quiet" hidden>Back to song selection</button>
+            </div>
+          </div>
+          <div id="sparks" aria-hidden="true"></div>
+          <div id="flash" aria-hidden="true"></div>
+          <div id="hit" aria-hidden="true"></div>
+          <div id="gain" aria-hidden="true">+10 HYPE</div>
+        </div>
+        <div id="lookahead" role="group" aria-label="Following four moves"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel queue" aria-labelledby="queue-heading">
+          <div class="section-heading"><h2 id="queue-heading">Your set</h2><span>2 tracks</span></div>
+          <p id="queue-hint">Choose your opening track.</p>
+          <div class="tracks" role="group" aria-label="Opening track">
+            <button class="track" type="button" aria-pressed="true">
+              <span class="cover" aria-hidden="true"></span>
+              <span><strong>Blue Eyes</strong><small class="track-order">PLAYS FIRST</small></span>
+            </button>
+            <button class="track" type="button" aria-pressed="false">
+              <span class="cover" aria-hidden="true"></span>
+              <span><strong>Gajkadaman</strong><small class="track-order">PLAYS SECOND</small></span>
+            </button>
+          </div>
+          <fieldset id="pace">
+            <legend>Playback speed</legend>
+            <label><input type="radio" name="speed" value="1">Normal <span>1×</span></label>
+            <label><input type="radio" name="speed" value="0.65" checked>Slow run <span>0.65×</span></label>
+          </fieldset>
+          <button id="start" class="primary" type="button">Start set <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="panel camera-panel" aria-labelledby="camera-heading">
+          <div class="section-heading"><h2 id="camera-heading">Your camera</h2><span id="camera-state">OFF</span></div>
+          <div class="camera-view">
+            <video id="camera" autoplay muted playsinline></video>
+            <canvas id="joints" hidden aria-hidden="true"></canvas>
+            <div id="camera-placeholder"><div class="camera-icon" aria-hidden="true"></div><span>Camera preview</span></div>
+          </div>
+          <p id="camera-hint">Turn on the camera to check your framing, or start the set.</p>
+
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="help">
+    <form method="dialog"><button class="quiet close" aria-label="Close instructions">×</button></form>
+    <h2>How to play</h2>
+    <ol>
+      <li>Choose the first track and a speed. Slow run gives you more time for each move. Allow camera access when you start.</li>
+      <li>Mirror both colored arms on the highlighted target and hold briefly. The next pose is on the right, followed by four more below.</li>
+      <li>Each hit adds 10 Hype. A missed move costs 2, plus the usual 1 per second of song time. Finish both songs with 80 Hype or more to win.</li>
+      <li>Press Space to pause or resume. Camera off pauses play. Restart takes you back to the first song.</li>
+    </ol>
+  </dialog>
+</body>
+</html>
