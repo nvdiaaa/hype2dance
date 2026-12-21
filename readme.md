@@ -1,3 +1,24 @@
+Ofc you know i didnt write all that myself
+
+here is human readme section
+
+I love dance arcades but they are expensive so I built one for home using computer vision model from google
+
+I used pose landmark lite because it is the smallest and I want the project to be accessible and perform decent in real time
+
+While it is no match for arcade machines its pretty good and people at the event did seem to enjoy it including myself
+
+I thought of this idea on the spot since I wanted to make something fun, happy with what I could get done in under 4 hours
+
+Incase you are wondering what I used, deepseek 1214 with opencode for most of coding since I dont know much about javascript
+
+I am actually gonna develop this further this is actually a banger game maybe implement competitive ranked modes
+
+
+
+
+
+
 # HYPE2DANCE
 
 **A two-song webcam dance arcade. No installs, no build step, no internet required.**
